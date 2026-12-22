@@ -49,7 +49,7 @@ flowchart LR
 5. The data quality notebook runs its checks. Failures raise an error, and the semantic model refresh is skipped.
 6. The semantic model refresh reframes the model onto the new Gold data.
 
-![Pipeline](docs/images/Pipeline_Run.png)
+![Pipeline](docs/images/PipelineRun.png)
 
 
 ## Data model
