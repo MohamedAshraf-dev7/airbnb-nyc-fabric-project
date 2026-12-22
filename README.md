@@ -49,7 +49,7 @@ flowchart LR
 5. The data quality notebook runs its checks. Failures raise an error, and the semantic model refresh is skipped.
 6. The semantic model refresh reframes the model onto the new Gold data.
 
-![Pipeline](docs/images/Pipeline Run.png)
+![Pipeline](docs/images/Pipeline_Run.png)
 
 
 ## Data model
@@ -87,7 +87,6 @@ erDiagram
 
 `nb_dq_gold_checks` runs 30+ checks: empty tables, duplicate and null keys, date gaps, fact grain, orphaned relationships, and value ranges. Checks are either FAIL (stops the pipeline) or WARN (logged). Each run is appended to `dbo.dq_results` as an audit trail.
 
-[TODO: list 2-3 real issues the checks or your own investigation found, and how you handled each. Examples to verify first: extreme nightly prices pulling the average ($310) far above the median ($182), hosts with $0 estimated revenue, host names shared by different hosts.]
 
 ## Report
 
@@ -98,7 +97,7 @@ erDiagram
 | Hosts & Supply | Who manages the listings, and how professional is the market? |
 | Availability & Reviews | When are nights taken, and how is guest activity changing? |
 
-![Market Overview](docs/images/Market Overview.png)
+![Market Overview](docs/images/Market_Overview.png)
 
 
 ## Limitations
