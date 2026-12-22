@@ -2,8 +2,8 @@
 
 An end-to-end data engineering project on Microsoft Fabric. It ingests the Inside Airbnb New York City snapshot, cleans it through a medallion architecture, models it as a star schema, and serves it through a Direct Lake semantic model and a Power BI report. A single pipeline orchestrates every step and stops if a data quality check fails.
 
-![Report preview](docs/images/report_home.png)
-<!-- TODO: add a screenshot of the report landing page -->
+![Report preview](docs/images/Home.png)
+
 
 ## At a glance
 
