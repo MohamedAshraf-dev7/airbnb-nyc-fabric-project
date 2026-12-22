@@ -12,8 +12,8 @@ An end-to-end data engineering project on Microsoft Fabric. It ingests the Insid
 | Source | Inside Airbnb, New York City, snapshot of 14 Sep 2026 |
 | Volume | 29,918 listings, 16,148 hosts, about 11M calendar rows, about 983K reviews |
 | Platform | Microsoft Fabric: Lakehouse, Dataflow Gen2, Data Pipeline, Notebook, Direct Lake semantic model |
-| Report | 4 analytical pages [TODO: add "plus a landing page" if built] |
-| Full pipeline run | [TODO: total duration from the Monitor hub] |
+| Report | 4 analytical pages, plus a landing page
+| Full pipeline run | 10 mins |
 
 ## Architecture
 
@@ -49,10 +49,8 @@ flowchart LR
 5. The data quality notebook runs its checks. Failures raise an error, and the semantic model refresh is skipped.
 6. The semantic model refresh reframes the model onto the new Gold data.
 
-![Pipeline](docs/images/pipeline.png)
-<!-- TODO: screenshot of the pipeline canvas -->
-![Monitor run](docs/images/pipeline_run.png)
-<!-- TODO: screenshot of a successful run in the Monitor hub, with durations -->
+![Pipeline](docs/images/Pipeline Run.png)
+
 
 ## Data model
 
@@ -100,8 +98,8 @@ erDiagram
 | Hosts & Supply | Who manages the listings, and how professional is the market? |
 | Availability & Reviews | When are nights taken, and how is guest activity changing? |
 
-![Market Overview](docs/images/page1.png)
-<!-- TODO: add one screenshot per page -->
+![Market Overview](docs/images/Market Overview.png)
+
 
 ## Limitations
 
@@ -118,7 +116,7 @@ erDiagram
 
 ## Repository layout
 
-[TODO: paste the top-level folders that Fabric creates after the Git sync, for example `Airbnb_LH.Lakehouse`, `pl_airbnb_nyc_end_to_end.DataPipeline`, `airbnb_semantic_model.SemanticModel`.]
+ `Airbnb_LH.Lakehouse`, `pl_airbnb_nyc_end_to_end.DataPipeline`, `airbnb_semantic_model.SemanticModel`.
 
 ## Data source and credit
 
@@ -126,4 +124,4 @@ Data from [Inside Airbnb](https://insideairbnb.com/get-the-data/), New York City
 
 ## Author
 
-Mohamed Ashraf, Data Engineer. [TODO: LinkedIn and email]
+Mohamed Ashraf, Data Engineer. 
