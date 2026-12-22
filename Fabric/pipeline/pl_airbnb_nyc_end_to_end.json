@@ -1,0 +1,379 @@
+{
+    name airbnb_pipeline,
+    objectId 296a8b4f-cc5c-4102-bd3f-639db5aa44b5,
+    properties {
+        activities [
+            {
+                name Bronze_to_Silver,
+                type RefreshDataflow,
+                dependsOn [
+                    {
+                        activity files_to_bronze,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    },
+                    {
+                        activity files_to_bronzee,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    }
+                ],
+                policy {
+                    timeout 0.120000,
+                    retry 0,
+                    retryIntervalInSeconds 30,
+                    secureOutput false,
+                    secureInput false
+                },
+                typeProperties {
+                    dataflowId 707bd720-07a9-4642-9532-2a6c26c78953,
+                    workspaceId af0f6ea4-2184-47be-9a83-8e7663b6a713,
+                    notifyOption NoNotification,
+                    dataflowType DataflowFabric,
+                    executeMashupQueriesOnly true
+                }
+            },
+            {
+                name df_dim_neighbourhood,
+                type RefreshDataflow,
+                dependsOn [
+                    {
+                        activity Bronze_to_Silver,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    }
+                ],
+                policy {
+                    timeout 0.120000,
+                    retry 0,
+                    retryIntervalInSeconds 30,
+                    secureOutput false,
+                    secureInput false
+                },
+                typeProperties {
+                    dataflowId 0819d61a-f656-4557-aef0-e0ac6f23b6de,
+                    workspaceId af0f6ea4-2184-47be-9a83-8e7663b6a713,
+                    notifyOption NoNotification,
+                    dataflowType DataflowFabric,
+                    executeMashupQueriesOnly true
+                }
+            },
+            {
+                name df_dim_host,
+                type RefreshDataflow,
+                dependsOn [
+                    {
+                        activity Bronze_to_Silver,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    }
+                ],
+                policy {
+                    timeout 0.120000,
+                    retry 0,
+                    retryIntervalInSeconds 30,
+                    secureOutput false,
+                    secureInput false
+                },
+                typeProperties {
+                    dataflowId 99d02fb3-c0d5-49f4-9907-b2fd86da93df,
+                    workspaceId af0f6ea4-2184-47be-9a83-8e7663b6a713,
+                    notifyOption NoNotification,
+                    dataflowType DataflowFabric,
+                    executeMashupQueriesOnly true
+                }
+            },
+            {
+                name df_dim_date,
+                type RefreshDataflow,
+                dependsOn [
+                    {
+                        activity Bronze_to_Silver,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    }
+                ],
+                policy {
+                    timeout 0.120000,
+                    retry 0,
+                    retryIntervalInSeconds 30,
+                    secureOutput false,
+                    secureInput false
+                },
+                typeProperties {
+                    dataflowId dc5eb426-62f1-44ef-8a92-829b5cdbf97c,
+                    workspaceId af0f6ea4-2184-47be-9a83-8e7663b6a713,
+                    notifyOption NoNotification,
+                    dataflowType DataflowFabric,
+                    executeMashupQueriesOnly true
+                }
+            },
+            {
+                name df_dim_listing,
+                type RefreshDataflow,
+                dependsOn [
+                    {
+                        activity df_dim_neighbourhood,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    }
+                ],
+                policy {
+                    timeout 0.120000,
+                    retry 0,
+                    retryIntervalInSeconds 30,
+                    secureOutput false,
+                    secureInput false
+                },
+                typeProperties {
+                    dataflowId aba39bac-5f26-41b8-8f20-058b331c106e,
+                    workspaceId af0f6ea4-2184-47be-9a83-8e7663b6a713,
+                    notifyOption NoNotification,
+                    dataflowType DataflowFabric,
+                    executeMashupQueriesOnly true
+                }
+            },
+            {
+                name df_fact_calender,
+                type RefreshDataflow,
+                dependsOn [
+                    {
+                        activity all_dimension_good,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    }
+                ],
+                policy {
+                    timeout 0.120000,
+                    retry 0,
+                    retryIntervalInSeconds 30,
+                    secureOutput false,
+                    secureInput false
+                },
+                typeProperties {
+                    dataflowId 9a05c243-4a1c-4d9d-a905-6dd839069305,
+                    workspaceId af0f6ea4-2184-47be-9a83-8e7663b6a713,
+                    notifyOption NoNotification,
+                    dataflowType DataflowFabric,
+                    executeMashupQueriesOnly true
+                }
+            },
+            {
+                name df_fact_reviews,
+                type RefreshDataflow,
+                dependsOn [
+                    {
+                        activity all_dimension_good,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    }
+                ],
+                policy {
+                    timeout 0.120000,
+                    retry 0,
+                    retryIntervalInSeconds 30,
+                    secureOutput false,
+                    secureInput false
+                },
+                typeProperties {
+                    dataflowId 5f9e763a-0ad0-4679-8c02-b81822d6f205,
+                    workspaceId af0f6ea4-2184-47be-9a83-8e7663b6a713,
+                    notifyOption NoNotification,
+                    dataflowType DataflowFabric,
+                    executeMashupQueriesOnly true
+                }
+            },
+            {
+                name df_fact_listing,
+                type RefreshDataflow,
+                dependsOn [
+                    {
+                        activity all_dimension_good,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    }
+                ],
+                policy {
+                    timeout 0.120000,
+                    retry 0,
+                    retryIntervalInSeconds 30,
+                    secureOutput false,
+                    secureInput false
+                },
+                typeProperties {
+                    dataflowId f869eba9-913d-4dcf-9a81-bed8352f3417,
+                    workspaceId af0f6ea4-2184-47be-9a83-8e7663b6a713,
+                    notifyOption NoNotification,
+                    dataflowType DataflowFabric,
+                    executeMashupQueriesOnly true
+                }
+            },
+            {
+                name airbnb_semantic_model,
+                type PBISemanticModelRefresh,
+                dependsOn [
+                    {
+                        activity nb_dq_gold_checks,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    }
+                ],
+                policy {
+                    timeout 0.120000,
+                    retry 0,
+                    retryIntervalInSeconds 30,
+                    secureOutput false,
+                    secureInput false
+                },
+                typeProperties {
+                    method POST,
+                    operationType SemanticModelRefresh,
+                    groupId af0f6ea4-2184-47be-9a83-8e7663b6a713,
+                    datasetId 17c115e8-95ac-494c-a0bb-b010956fe892,
+                    objects [
+                        {
+                            table dim_date
+                        },
+                        {
+                            table dim_host
+                        },
+                        {
+                            table dim_listing
+                        },
+                        {
+                            table dim_neighbourhood
+                        },
+                        {
+                            table fact_listing
+                        },
+                        {
+                            table fact_reviews
+                        },
+                        {
+                            table fact_calender
+                        }
+                    ],
+                    waitOnCompletion true,
+                    commitMode Transactional
+                },
+                externalReferences {
+                    connection 01486409-f15b-4a5a-9a66-c5c89ea26370
+                }
+            },
+            {
+                name nb_dq_gold_checks,
+                type TridentNotebook,
+                dependsOn [
+                    {
+                        activity df_fact_calender,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    },
+                    {
+                        activity df_fact_reviews,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    },
+                    {
+                        activity df_fact_listing,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    }
+                ],
+                policy {
+                    timeout 0.120000,
+                    retry 0,
+                    retryIntervalInSeconds 30,
+                    secureOutput false,
+                    secureInput false
+                },
+                typeProperties {
+                    notebookId 294fc71e-fff7-4b92-a1f3-10b73a7cf527,
+                    workspaceId af0f6ea4-2184-47be-9a83-8e7663b6a713
+                }
+            },
+            {
+                name files_to_bronze,
+                type InvokeCopyJob,
+                dependsOn [],
+                policy {
+                    timeout 0.120000,
+                    retry 0,
+                    retryIntervalInSeconds 30,
+                    secureOutput false,
+                    secureInput false
+                },
+                typeProperties {
+                    copyJobId 6403b22f-1f87-47ec-94c8-267aba348252,
+                    workspaceId af0f6ea4-2184-47be-9a83-8e7663b6a713,
+                    operationType RunCopyJob
+                },
+                externalReferences {
+                    connection e6c58c71-eee4-481d-9c39-038cf6f3ac1c
+                }
+            },
+            {
+                name files_to_bronzee,
+                type InvokeCopyJob,
+                dependsOn [],
+                policy {
+                    timeout 0.120000,
+                    retry 0,
+                    retryIntervalInSeconds 30,
+                    secureOutput false,
+                    secureInput false
+                },
+                typeProperties {
+                    copyJobId f17d8cd6-242f-4d8d-87ca-ce90cd6f1be1,
+                    workspaceId af0f6ea4-2184-47be-9a83-8e7663b6a713,
+                    operationType RunCopyJob
+                },
+                externalReferences {
+                    connection e6c58c71-eee4-481d-9c39-038cf6f3ac1c
+                }
+            },
+            {
+                name all_dimension_good,
+                type Wait,
+                dependsOn [
+                    {
+                        activity df_dim_listing,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    },
+                    {
+                        activity df_dim_host,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    },
+                    {
+                        activity df_dim_date,
+                        dependencyConditions [
+                            Succeeded
+                        ]
+                    }
+                ],
+                typeProperties {
+                    waitTimeInSeconds 1
+                }
+            }
+        ],
+        lastModifiedByObjectId 57b1b730-fd79-4b0b-b165-d0aa409f496c,
+        lastPublishTime 2026-12-21T171255Z
+    }
+}

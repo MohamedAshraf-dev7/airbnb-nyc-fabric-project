@@ -1,0 +1,44 @@
+createOrReplace
+
+	table dim_neighbourhood
+		lineageTag: 94764672-3630-40f3-a8ad-44c469d23fcb
+		sourceLineageTag: [Gold].[dim_neighbourhood]
+
+		column neighbourhood_key
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: f34ba1dd-1562-4e7e-8197-c104e9033aa0
+			sourceLineageTag: neighbourhood_key
+			summarizeBy: none
+			sourceColumn: neighbourhood_key
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column borough
+			dataType: string
+			lineageTag: d879ce75-6490-490f-885d-eac6dd8970f8
+			sourceLineageTag: borough
+			summarizeBy: none
+			sourceColumn: borough
+
+			annotation SummarizationSetBy = Automatic
+
+		column neighbourhood
+			dataType: string
+			lineageTag: ea2b6872-ae90-41e3-8c1e-9115b7dafd5b
+			sourceLineageTag: neighbourhood
+			summarizeBy: none
+			sourceColumn: neighbourhood
+
+			annotation SummarizationSetBy = Automatic
+
+		partition dim_neighbourhood = entity
+			mode: directLake
+			source
+				entityName: dim_neighbourhood
+				schemaName: Gold
+				expressionSource: 'DirectLake - Airbnb_LH'
+

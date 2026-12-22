@@ -1,0 +1,129 @@
+createOrReplace
+
+	table dim_date
+		lineageTag: 82e3ab88-1c63-4fbb-b4c2-f6baf80521a6
+		sourceLineageTag: [Gold].[dim_date]
+		dataCategory: Time
+
+		column date
+			dataType: dateTime
+			isKey
+			formatString: General Date
+			lineageTag: 46ad71c2-8fd2-4ec7-b32e-8d28bd15184d
+			sourceLineageTag: date
+			summarizeBy: none
+			sourceColumn: date
+
+			annotation SummarizationSetBy = Automatic
+
+		column date_key
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 951bae88-886c-46de-be10-0ff01a0660a5
+			sourceLineageTag: date_key
+			summarizeBy: none
+			sourceColumn: date_key
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column year
+			dataType: int64
+			formatString: 0
+			lineageTag: 13d2fbe8-cbf5-4d7b-a7fd-27198df823b6
+			sourceLineageTag: year
+			summarizeBy: none
+			sourceColumn: year
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column quarter
+			dataType: int64
+			formatString: 0
+			lineageTag: 9013a98a-a841-4c72-b77a-af1135d176fa
+			sourceLineageTag: quarter
+			summarizeBy: none
+			sourceColumn: quarter
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column month_number
+			dataType: int64
+			formatString: 0
+			lineageTag: 9014f23d-cc5b-4812-b4a8-237bb5b95955
+			sourceLineageTag: month_number
+			summarizeBy: none
+			sourceColumn: month_number
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column month_name
+			dataType: string
+			lineageTag: f0ee8412-6858-4aef-8787-3f2d574efcba
+			sourceLineageTag: month_name
+			summarizeBy: none
+			sourceColumn: month_name
+			sortByColumn: month_number
+
+			changedProperty = SortByColumn
+
+			annotation SummarizationSetBy = Automatic
+
+		column year_month
+			dataType: string
+			lineageTag: dd6d0809-bf92-4043-9daf-5de983cd90a1
+			sourceLineageTag: year_month
+			summarizeBy: none
+			sourceColumn: year_month
+
+			annotation SummarizationSetBy = Automatic
+
+		column day_of_week
+			dataType: int64
+			formatString: 0
+			lineageTag: ee8ebb77-1ccb-40b6-9e68-8d1d0b1fcaed
+			sourceLineageTag: day_of_week
+			summarizeBy: none
+			sourceColumn: day_of_week
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column day_name
+			dataType: string
+			lineageTag: 98be95ba-4834-439f-b6e4-49c8d901a196
+			sourceLineageTag: day_name
+			summarizeBy: none
+			sourceColumn: day_name
+			sortByColumn: day_of_week
+
+			changedProperty = SortByColumn
+
+			annotation SummarizationSetBy = Automatic
+
+		column is_weekend
+			dataType: boolean
+			formatString: """TRUE"";""TRUE"";""FALSE"""
+			lineageTag: 226e4445-5bd3-4ac2-a7c8-0e149a94c16a
+			sourceLineageTag: is_weekend
+			summarizeBy: none
+			sourceColumn: is_weekend
+
+			annotation SummarizationSetBy = Automatic
+
+		partition dim_date = entity
+			mode: directLake
+			source
+				entityName: dim_date
+				schemaName: Gold
+				expressionSource: 'DirectLake - Airbnb_LH'
+

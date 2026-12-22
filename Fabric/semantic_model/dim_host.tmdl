@@ -1,0 +1,161 @@
+createOrReplace
+
+	table dim_host
+		lineageTag: 23b8d2db-4004-4b6c-b24e-6e6799c4c511
+		sourceLineageTag: [Gold].[dim_host]
+
+		column host_id
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 3bc69407-a252-4d4e-ba8f-aa7e899a2b97
+			sourceLineageTag: host_id
+			summarizeBy: none
+			sourceColumn: host_id
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_name
+			dataType: string
+			lineageTag: 022d2781-ebf9-4919-aaad-d51088291735
+			sourceLineageTag: host_name
+			summarizeBy: none
+			sourceColumn: host_name
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_tenure_user_years
+			dataType: int64
+			formatString: 0
+			lineageTag: e492121f-aa8c-4551-baa2-3a4265837315
+			sourceLineageTag: host_tenure_user_years
+			summarizeBy: none
+			sourceColumn: host_tenure_user_years
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_tenure_user_months
+			dataType: int64
+			formatString: 0
+			lineageTag: 6638c059-3909-4c67-b320-0c23b620a226
+			sourceLineageTag: host_tenure_user_months
+			summarizeBy: none
+			sourceColumn: host_tenure_user_months
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_tenure_host_years
+			dataType: int64
+			formatString: 0
+			lineageTag: 2793056f-d3de-4e38-94d7-fb1a18a1cb99
+			sourceLineageTag: host_tenure_host_years
+			summarizeBy: none
+			sourceColumn: host_tenure_host_years
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_tenure_host_months
+			dataType: int64
+			formatString: 0
+			lineageTag: eeb05d3b-5ec8-4f6a-b2b2-0dc03336a6cb
+			sourceLineageTag: host_tenure_host_months
+			summarizeBy: none
+			sourceColumn: host_tenure_host_months
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_location
+			dataType: string
+			lineageTag: 8112c5d7-bd19-40be-87ed-c38a554a9cc7
+			sourceLineageTag: host_location
+			summarizeBy: none
+			sourceColumn: host_location
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_total_listings_count
+			dataType: int64
+			formatString: 0
+			lineageTag: 130ded5a-51d7-49bf-bd5f-d3c0236a901e
+			sourceLineageTag: host_total_listings_count
+			summarizeBy: none
+			sourceColumn: host_total_listings_count
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_identity_verified
+			dataType: boolean
+			formatString: """TRUE"";""TRUE"";""FALSE"""
+			lineageTag: e4145249-d892-45ce-8630-8523b63a6ca3
+			sourceLineageTag: host_identity_verified
+			summarizeBy: none
+			sourceColumn: host_identity_verified
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_listings_count_market
+			dataType: int64
+			formatString: 0
+			lineageTag: 9c3d4a5b-f1c0-4c82-8a83-19d8595b7382
+			sourceLineageTag: host_listings_count_market
+			summarizeBy: none
+			sourceColumn: host_listings_count_market
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_entire_home_listings_count
+			dataType: int64
+			formatString: 0
+			lineageTag: be95afc8-a6db-46b0-83b1-e659ece0f55e
+			sourceLineageTag: host_entire_home_listings_count
+			summarizeBy: none
+			sourceColumn: host_entire_home_listings_count
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_private_room_listings_count
+			dataType: int64
+			formatString: 0
+			lineageTag: 49a4dc91-fa82-44a8-b802-52b2a24a23ae
+			sourceLineageTag: host_private_room_listings_count
+			summarizeBy: none
+			sourceColumn: host_private_room_listings_count
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_shared_room_listings_count
+			dataType: int64
+			formatString: 0
+			lineageTag: b626f6c1-686a-430c-a7fb-4e586bbe303b
+			sourceLineageTag: host_shared_room_listings_count
+			summarizeBy: none
+			sourceColumn: host_shared_room_listings_count
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Host Listings Group' =
+				SWITCH(
+				    TRUE(),
+				    ISBLANK(dim_host[host_total_listings_count]), "Unknown",
+				    dim_host[host_total_listings_count] = 1, "1 listing",
+				    dim_host[host_total_listings_count] <= 5, "2-5 listings",
+				    dim_host[host_total_listings_count] <= 20, "6-20 listings",
+				    "21+ listings"
+				)
+			lineageTag: 292e5a71-b3bd-45bf-afdf-08594a69adab
+			summarizeBy: none
+			expressionContext: userContext
+
+			changedProperty = Name
+
+			annotation SummarizationSetBy = Automatic
+
+		partition dim_host = entity
+			mode: directLake
+			source
+				entityName: dim_host
+				schemaName: Gold
+				expressionSource: 'DirectLake - Airbnb_LH'
+

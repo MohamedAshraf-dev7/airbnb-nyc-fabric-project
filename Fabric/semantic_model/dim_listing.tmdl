@@ -1,0 +1,124 @@
+createOrReplace
+
+	table dim_listing
+		lineageTag: 3f14bd22-770e-44bd-bc3b-3bba247ef749
+		sourceLineageTag: [Gold].[dim_listing]
+
+		column listing_id
+			dataType: int64
+			formatString: 0
+			lineageTag: f1132c9b-b9ab-487f-b891-0b51babf4eab
+			sourceLineageTag: listing_id
+			summarizeBy: none
+			sourceColumn: listing_id
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column listing_name
+			dataType: string
+			lineageTag: ec294068-3049-4d15-a9a4-95927a1acf4d
+			sourceLineageTag: listing_name
+			summarizeBy: none
+			sourceColumn: listing_name
+
+			annotation SummarizationSetBy = Automatic
+
+		column host_id
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 4ac6f8d1-819a-4685-b452-aba8541c434f
+			sourceLineageTag: host_id
+			summarizeBy: none
+			sourceColumn: host_id
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column neighbourhood_key
+			dataType: int64
+			formatString: 0
+			lineageTag: eaa9f445-6b1d-46f3-857f-78a94d4e55c2
+			sourceLineageTag: neighbourhood_key
+			summarizeBy: none
+			sourceColumn: neighbourhood_key
+
+			annotation SummarizationSetBy = Automatic
+
+		column property_type
+			dataType: string
+			lineageTag: 20047b7b-c084-4d9b-8fba-fa36a752e0e3
+			sourceLineageTag: property_type
+			summarizeBy: none
+			sourceColumn: property_type
+
+			annotation SummarizationSetBy = Automatic
+
+		column guest_capacity
+			dataType: int64
+			formatString: 0
+			lineageTag: f0956195-dda4-4feb-8f0a-4e56198829c9
+			sourceLineageTag: guest_capacity
+			summarizeBy: none
+			sourceColumn: guest_capacity
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column bedroom_count
+			dataType: int64
+			formatString: 0
+			lineageTag: 49fca8a3-f3ba-4ae9-a88f-b596fa1e5138
+			sourceLineageTag: bedroom_count
+			summarizeBy: none
+			sourceColumn: bedroom_count
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column bed_count
+			dataType: int64
+			formatString: 0
+			lineageTag: 8f9103c5-27fb-4be7-842c-151ae25855ea
+			sourceLineageTag: bed_count
+			summarizeBy: none
+			sourceColumn: bed_count
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column bathroom_count
+			dataType: double
+			lineageTag: 16402a76-c5d4-47d2-817f-784d9af652f3
+			sourceLineageTag: bathroom_count
+			summarizeBy: none
+			sourceColumn: bathroom_count
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		column bathroom_type
+			dataType: string
+			lineageTag: 2753a950-ba31-4143-abb3-67d0ade7eb3b
+			sourceLineageTag: bathroom_type
+			summarizeBy: none
+			sourceColumn: bathroom_type
+
+			annotation SummarizationSetBy = Automatic
+
+		partition dim_listing = entity
+			mode: directLake
+			source
+				entityName: dim_listing
+				schemaName: Gold
+				expressionSource: 'DirectLake - Airbnb_LH'
+

@@ -1,0 +1,78 @@
+createOrReplace
+
+	table fact_reviews
+		lineageTag: cd7c9f4a-14e5-4085-be96-cc516b3b7bbd
+		sourceLineageTag: [Gold].[fact_reviews]
+
+		column review_id
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: b6153405-6048-4a6e-887a-6b065677fe36
+			sourceLineageTag: review_id
+			summarizeBy: none
+			sourceColumn: review_id
+
+			changedProperty = IsHidden
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column listing_id
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: d5006da9-1d1e-4825-8770-c375d3482d12
+			sourceLineageTag: listing_id
+			summarizeBy: none
+			sourceColumn: listing_id
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column date_key
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: c9ad51ca-e822-4ffa-999c-b8e1111ca892
+			sourceLineageTag: date_key
+			summarizeBy: none
+			sourceColumn: date_key
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column reviewer_id
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: f46f9705-01c9-4070-bf35-b5f58716cdbb
+			sourceLineageTag: reviewer_id
+			summarizeBy: none
+			sourceColumn: reviewer_id
+
+			changedProperty = IsHidden
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column comments
+			dataType: string
+			lineageTag: 352cf91d-4d2a-4e09-929c-f13eecc63b5b
+			sourceLineageTag: comments
+			summarizeBy: none
+			sourceColumn: comments
+
+			annotation SummarizationSetBy = Automatic
+
+		partition fact_reviews = entity
+			mode: directLake
+			source
+				entityName: fact_reviews
+				schemaName: Gold
+				expressionSource: 'DirectLake - Airbnb_LH'
+

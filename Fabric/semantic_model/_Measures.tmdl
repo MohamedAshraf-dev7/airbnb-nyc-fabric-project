@@ -1,0 +1,263 @@
+createOrReplace
+
+	table _Measures
+		lineageTag: 80d918ae-4124-4b62-8d28-84c74c561d5f
+
+		measure 'Total Listings' = DISTINCTCOUNT(dim_listing[listing_id])
+			formatString: #,0
+			displayFolder: 1 Listings
+			lineageTag: 6dd179e4-d617-4cc1-809f-39c9ecc9b2e5
+
+		measure 'Listings Snapshot' = DISTINCTCOUNT(fact_listing[listing_id])
+			formatString: #,0
+			displayFolder: 1 Listings
+			lineageTag: a559f3f2-4fff-477b-9a23-4e258e7f1792
+
+		measure 'Listings % of Total' = DIVIDE([Total Listings], CALCULATE([Total Listings], ALLSELECTED()))
+			formatString: 0.0%
+			displayFolder: 1 Listings
+			lineageTag: 320175bb-50be-45e3-9b4b-62890cdd9e8e
+
+		measure 'Avg Guest Capacity' = AVERAGE(dim_listing[guest_capacity])
+			formatString: 0.0
+			displayFolder: 1 Listings
+			lineageTag: 1a34eaba-710f-4ad3-b464-cdd3ed746c46
+
+		measure 'Avg Bedrooms' = AVERAGE(dim_listing[bedroom_count])
+			formatString: 0.0
+			displayFolder: 1 Listings
+			lineageTag: 8e78bf59-5236-4125-ab2c-45d1f261e516
+
+		measure 'Avg Bathrooms' = AVERAGE(dim_listing[bathroom_count])
+			formatString: 0.0
+			displayFolder: 1 Listings
+			lineageTag: 49038605-50bb-49e8-9b26-c7c3f051a25f
+
+		measure 'Total Hosts' = DISTINCTCOUNT(dim_listing[host_id])
+			formatString: #,0
+			displayFolder: 2 Hosts
+			lineageTag: 2b470536-5f15-4c06-8eaf-50589e0948d1
+
+		measure 'Listings per Host' = DIVIDE([Total Listings], [Total Hosts])
+			formatString: 0.00
+			displayFolder: 2 Hosts
+			lineageTag: 25a8bf5b-19cf-484e-bc98-0715b5220455
+
+		measure 'Multi-Listing Hosts' =
+				COUNTROWS(
+					FILTER(
+						VALUES(dim_listing[host_id]),
+						CALCULATE(COUNTROWS(dim_listing)) > 1
+					)
+				)
+			formatString: #,0
+			displayFolder: 2 Hosts
+			lineageTag: 9cf20226-2eeb-4fae-862c-badf3bbb42b2
+
+		measure 'Multi-Listing Hosts %' = DIVIDE([Multi-Listing Hosts], [Total Hosts])
+			formatString: 0.0%
+			displayFolder: 2 Hosts
+			lineageTag: 2d05740f-5dcd-4cfb-9c51-d474b4279daf
+
+		measure 'Verified Hosts %' =
+				DIVIDE(
+					CALCULATE(DISTINCTCOUNT(dim_listing[host_id]), dim_host[host_identity_verified] = TRUE()),
+					[Total Hosts]
+				)
+			formatString: 0.0%
+			displayFolder: 2 Hosts
+			lineageTag: 305494ce-dab0-480f-a797-2bbf5f1a3dc1
+
+		measure 'Avg Nightly Price' = AVERAGE(fact_listing[nightly_price])
+			formatString: $#,0.00
+			displayFolder: 3 Pricing
+			lineageTag: 9dca1dbd-22ae-46fd-926b-968f3bcfc9bd
+
+		measure 'Median Nightly Price' = MEDIAN(fact_listing[nightly_price])
+			formatString: $#,0.00
+			displayFolder: 3 Pricing
+			lineageTag: 743e269b-fcea-4c7a-ba30-4b42b1743834
+
+		measure 'Min Nightly Price' = MIN(fact_listing[nightly_price])
+			formatString: $#,0.00
+			displayFolder: 3 Pricing
+			lineageTag: 2160f4c7-b446-4bfe-bf9a-71ff9c22e882
+
+		measure 'Max Nightly Price' = MAX(fact_listing[nightly_price])
+			formatString: $#,0.00
+			displayFolder: 3 Pricing
+			lineageTag: 9fb5e056-6d0b-4851-b072-b37187c8dc33
+
+		measure 'Avg Price per Guest' =
+				AVERAGEX(
+					fact_listing,
+					DIVIDE(fact_listing[nightly_price], RELATED(dim_listing[guest_capacity]))
+				)
+			formatString: $#,0.00
+			displayFolder: 3 Pricing
+			lineageTag: d9ffa950-d2cb-4100-87ea-2e82c44f08a3
+
+		measure 'Est Revenue 365d' = SUM(fact_listing[estimated_revenue_last_365_days])
+			formatString: $#,0
+			displayFolder: 4 Revenue
+			lineageTag: a84e4f9b-6783-4781-a6bb-1ecaadb687e8
+
+		measure 'Avg Revenue per Listing' = DIVIDE([Est Revenue 365d], [Listings Snapshot])
+			formatString: $#,0
+			displayFolder: 4 Revenue
+			lineageTag: fe941863-78a3-4438-b8e5-a1a50077fd1c
+
+		measure 'Avg Minimum Nights' = AVERAGE(fact_listing[minimum_nights])
+			formatString: 0.0
+			displayFolder: 5 Stay Rules
+			lineageTag: cca88561-8d11-4bb9-96e8-120a033c1c6e
+
+		measure 'Median Minimum Nights' = MEDIAN(fact_listing[minimum_nights])
+			formatString: 0
+			displayFolder: 5 Stay Rules
+			lineageTag: ba3302c9-52e7-4855-897e-bf0c5c55aa78
+
+		measure 'Mid-Term Listings %' =
+				DIVIDE(
+					CALCULATE(COUNTROWS(fact_listing), fact_listing[minimum_nights] >= 30),
+					COUNTROWS(fact_listing)
+				)
+			formatString: 0.0%
+			displayFolder: 5 Stay Rules
+			lineageTag: db37ecd3-3350-495f-8372-41688ff5907f
+
+		measure 'Short-Term Listings %' =
+				DIVIDE(
+					CALCULATE(COUNTROWS(fact_listing), fact_listing[minimum_nights] < 30),
+					COUNTROWS(fact_listing)
+				)
+			formatString: 0.0%
+			displayFolder: 5 Stay Rules
+			lineageTag: 31bd7583-e930-41e9-a313-4374d15a07fe
+
+		measure 'Calendar Nights' = COUNTROWS(fact_calender)
+			formatString: #,0
+			displayFolder: 6 Availability
+			lineageTag: 8908287d-e1ef-4569-bc8f-ddfc4e598e76
+
+		measure 'Available Nights' = SUM(fact_calender[available])
+			formatString: #,0
+			displayFolder: 6 Availability
+			lineageTag: d3b53ac7-8e0d-414b-a0a8-f15c5495dd5d
+
+		measure 'Unavailable Nights' = [Calendar Nights] - [Available Nights]
+			formatString: #,0
+			displayFolder: 6 Availability
+			lineageTag: a95b93b7-21b5-4780-b91a-4147cfe512fb
+
+		measure 'Availability Rate' = DIVIDE([Available Nights], [Calendar Nights])
+			formatString: 0.0%
+			displayFolder: 6 Availability
+			lineageTag: b4e625cb-f2cd-4d21-9e62-1b3520a55f4d
+
+		/// Share of calendar nights that are booked OR blocked by the host. The data cannot separate the two, so this is not a true occupancy rate.
+		measure 'Unavailable Rate' = DIVIDE([Unavailable Nights], [Calendar Nights])
+			formatString: 0.0%
+			displayFolder: 6 Availability
+			lineageTag: a4c5c5fb-c1fa-46be-976d-498aab8a9556
+
+		measure 'Weekend Unavailable Rate' = CALCULATE([Unavailable Rate], dim_date[is_weekend] = TRUE())
+			formatString: 0.0%
+			displayFolder: 6 Availability
+			lineageTag: 1ca115ef-0cad-4d91-843d-e009302a8f0a
+
+		measure 'Review Count' = COUNTROWS(fact_reviews)
+			formatString: #,0
+			displayFolder: 7 Reviews
+			lineageTag: bee366d6-5493-4683-a7eb-96105ff65945
+
+		measure Reviewers = DISTINCTCOUNT(fact_reviews[reviewer_id])
+			formatString: #,0
+			displayFolder: 7 Reviews
+			lineageTag: c809eed9-c37b-434b-bff2-9b94fbeaa5a0
+
+		measure 'Listings with Reviews' = DISTINCTCOUNT(fact_reviews[listing_id])
+			formatString: #,0
+			displayFolder: 7 Reviews
+			lineageTag: bc075b2e-e458-4b2a-aab2-dd6664ff9b9d
+
+		measure 'Avg Reviews per Listing' = DIVIDE([Review Count], [Total Listings])
+			formatString: 0.0
+			displayFolder: 7 Reviews
+			lineageTag: 24ad0117-0288-4038-b6f1-abfdce8e1dd2
+
+		measure 'Avg Rating' = AVERAGE(fact_listing[review_rating])
+			formatString: 0.00
+			displayFolder: 7 Reviews
+			lineageTag: 7c473a4f-9270-4755-9eea-8ebdf2331910
+
+		measure 'First Review Date' = MIN(fact_listing[first_review_date])
+			formatString: yyyy-mm-dd
+			displayFolder: 7 Reviews
+			lineageTag: 031c648d-873e-4764-91f1-d72f5dcf584c
+
+		measure 'Last Review Date' = MAX(fact_listing[last_review_date])
+			formatString: yyyy-mm-dd
+			displayFolder: 7 Reviews
+			lineageTag: 7ec48a7f-00b0-49e5-a7ee-cbc715f8354a
+
+		measure 'Lifetime Reviews' = SUM(fact_listing[total_reviews])
+			formatString: #,0
+			displayFolder: 7 Reviews
+			lineageTag: f085363f-a8b2-42cf-9be2-c5f03bf05a51
+
+		measure 'Reviews Last 30 Days' = SUM(fact_listing[reviews_last_30_days])
+			formatString: #,0
+			displayFolder: 7 Reviews
+			lineageTag: 24ba6a2e-4d38-4ece-ab18-79a5f9da4b74
+
+		measure 'Reviews Last 12 Months' = SUM(fact_listing[reviews_last_12_months])
+			formatString: #,0
+			displayFolder: 7 Reviews
+			lineageTag: 0fe7801b-a8f3-4750-ba0d-06b93f2cea84
+
+		measure 'Reviews Previous Year' = SUM(fact_listing[reviews_previous_year])
+			formatString: #,0
+			displayFolder: 7 Reviews
+			lineageTag: abde7aba-9f70-424f-9aac-afd74bb5c5e0
+
+		measure 'Avg Reviews Last 12M per Listing' = DIVIDE([Reviews Last 12 Months], [Listings Snapshot])
+			formatString: 0.0
+			displayFolder: 7 Reviews
+			lineageTag: a9da2eed-9c91-4b33-8b38-baf6acc0739e
+
+		/// Share of listings with at least one review in the last 12 months.
+		measure 'Active Listings %' =
+				DIVIDE(
+					CALCULATE(COUNTROWS(fact_listing), fact_listing[reviews_last_12_months] > 0),
+					COUNTROWS(fact_listing)
+				)
+			formatString: 0.0%
+			displayFolder: 7 Reviews
+			lineageTag: 1cca741b-d642-4d3c-b902-a086143ce752
+
+		measure 'Reviews YTD' = TOTALYTD([Review Count], dim_date[date])
+			formatString: #,0
+			displayFolder: 8 Time Intelligence
+			lineageTag: 46cabf0d-9e39-4d5b-af3b-9ad55c1982bb
+
+		measure 'Reviews PY' = CALCULATE([Review Count], SAMEPERIODLASTYEAR(dim_date[date]))
+			formatString: #,0
+			displayFolder: 8 Time Intelligence
+			lineageTag: ef3e12cc-00b2-4856-bb2b-7c7e63a45e96
+
+		measure 'Reviews YoY %' = DIVIDE([Review Count] - [Reviews PY], [Reviews PY])
+			formatString: 0.0%
+			displayFolder: 8 Time Intelligence
+			lineageTag: 0693db39-7694-4d6f-b2b3-037df44c7e45
+
+		column Placeholder
+			isHidden
+			lineageTag: 75a40607-5e5b-4d64-91bd-85ca95c41e9e
+			isNameInferred
+			sourceColumn: [Placeholder]
+
+		partition _Measures = calculated
+			mode: import
+			source = ROW("Placeholder", 1)
+

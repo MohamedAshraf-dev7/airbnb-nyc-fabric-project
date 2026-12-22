@@ -1,0 +1,161 @@
+createOrReplace
+
+	table fact_listing
+		lineageTag: d79a3d0e-0d29-4c41-99d8-3623cf1f2ff4
+		sourceLineageTag: [Gold].[fact_listing]
+
+		column listing_id
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 470ee600-fdfb-416d-a316-e369bff754b3
+			sourceLineageTag: listing_id
+			summarizeBy: none
+			sourceColumn: listing_id
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column nightly_price
+			dataType: double
+			isHidden
+			lineageTag: 2fac7c29-3a35-4891-b8df-f063ce176c4a
+			sourceLineageTag: nightly_price
+			summarizeBy: sum
+			sourceColumn: nightly_price
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		column minimum_nights
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 3203a3b6-fbdb-40e0-8f61-1b24ed490983
+			sourceLineageTag: minimum_nights
+			summarizeBy: sum
+			sourceColumn: minimum_nights
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column maximum_nights
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 029a88e1-b151-41cd-9ccc-c0566bd88d7e
+			sourceLineageTag: maximum_nights
+			summarizeBy: sum
+			sourceColumn: maximum_nights
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column total_reviews
+			dataType: int64
+			formatString: 0
+			lineageTag: c2f173e2-fec1-4471-a38a-2615730276ca
+			sourceLineageTag: total_reviews
+			summarizeBy: none
+			sourceColumn: total_reviews
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column reviews_last_30_days
+			dataType: int64
+			formatString: 0
+			lineageTag: 6f02da25-2a1a-4c79-b9b5-6dfa39b27124
+			sourceLineageTag: reviews_last_30_days
+			summarizeBy: none
+			sourceColumn: reviews_last_30_days
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column reviews_last_12_months
+			dataType: int64
+			formatString: 0
+			lineageTag: 100a751a-bae0-4a53-afd0-a433b3d2ef56
+			sourceLineageTag: reviews_last_12_months
+			summarizeBy: none
+			sourceColumn: reviews_last_12_months
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column reviews_previous_year
+			dataType: int64
+			formatString: 0
+			lineageTag: b63bc079-bea9-4b52-8d18-bcdc82cf2673
+			sourceLineageTag: reviews_previous_year
+			summarizeBy: none
+			sourceColumn: reviews_previous_year
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column first_review_date
+			dataType: dateTime
+			formatString: General Date
+			lineageTag: b8b3fea7-f60d-4b5e-8704-6c7a5c34b9de
+			sourceLineageTag: first_review_date
+			summarizeBy: none
+			sourceColumn: first_review_date
+
+			annotation SummarizationSetBy = Automatic
+
+		column last_review_date
+			dataType: dateTime
+			formatString: General Date
+			lineageTag: f0d8d810-df10-4566-9991-b85acfac9681
+			sourceLineageTag: last_review_date
+			summarizeBy: none
+			sourceColumn: last_review_date
+
+			annotation SummarizationSetBy = Automatic
+
+		column review_rating
+			dataType: double
+			lineageTag: 5c511fd7-1c25-46b9-854f-ef4118c10671
+			sourceLineageTag: review_rating
+			summarizeBy: none
+			sourceColumn: review_rating
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		column estimated_revenue_last_365_days
+			dataType: double
+			isHidden
+			lineageTag: 5e38abd5-73a3-4986-9bc7-dad418e90c9f
+			sourceLineageTag: estimated_revenue_last_365_days
+			summarizeBy: sum
+			sourceColumn: estimated_revenue_last_365_days
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		partition fact_listing = entity
+			mode: directLake
+			source
+				entityName: fact_listing
+				schemaName: Gold
+				expressionSource: 'DirectLake - Airbnb_LH'
+

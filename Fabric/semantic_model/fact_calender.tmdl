@@ -1,0 +1,84 @@
+createOrReplace
+
+	table fact_calender
+		lineageTag: 72c818da-3c41-48f7-8daf-dcbcf9be1700
+		sourceLineageTag: [Gold].[fact_calender]
+
+		column listing_id
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: b21935e7-0885-4e1e-b2ea-0f98438aa6ab
+			sourceLineageTag: listing_id
+			summarizeBy: none
+			sourceColumn: listing_id
+
+			changedProperty = SummarizeBy
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = User
+
+		column date_key
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: a5931d36-dfe1-49ce-89db-0d4e0a821208
+			sourceLineageTag: date_key
+			summarizeBy: none
+			sourceColumn: date_key
+
+			changedProperty = SummarizeBy
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = User
+
+		column available
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 42bfad81-6894-4d55-8f3c-6be5a7777ec8
+			sourceLineageTag: available
+			summarizeBy: none
+			sourceColumn: available
+
+			changedProperty = SummarizeBy
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = User
+
+		column minimum_nights
+			dataType: int64
+			formatString: 0
+			lineageTag: f4907098-159b-4b06-bacb-323a173cdfbd
+			sourceLineageTag: minimum_nights
+			summarizeBy: none
+			sourceColumn: minimum_nights
+
+			changedProperty = SummarizeBy
+
+			annotation SummarizationSetBy = User
+
+		column maximum_nights
+			dataType: int64
+			formatString: 0
+			lineageTag: 8b598dac-1126-44e5-b1a4-b78f0ee3106b
+			sourceLineageTag: maximum_nights
+			summarizeBy: none
+			sourceColumn: maximum_nights
+
+			changedProperty = SummarizeBy
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = User
+
+		partition fact_calender = entity
+			mode: directLake
+			source
+				entityName: fact_calender
+				schemaName: Gold
+				expressionSource: 'DirectLake - Airbnb_LH'
+
