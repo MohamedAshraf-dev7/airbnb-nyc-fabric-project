@@ -12,7 +12,7 @@ An end-to-end data engineering project on Microsoft Fabric. It ingests the Insid
 | Source | Inside Airbnb, New York City, snapshot of 14 Sep 2026 |
 | Volume | 29,918 listings, 16,148 hosts, about 11M calendar rows, about 983K reviews |
 | Platform | Microsoft Fabric: Lakehouse, Dataflow Gen2, Data Pipeline, Notebook, Direct Lake semantic model |
-| Report | 4 analytical pages, plus a landing page
+| Report | 4 analytical pages, plus a landing page |
 | Full pipeline run | 10 mins |
 
 ## Architecture
@@ -65,6 +65,8 @@ erDiagram
   dim_date ||--o{ fact_reviews : date_key
 ```
 
+![Semantic model](docs/images/Semantic_Model.png)
+
 | Table | Grain |
 |---|---|
 | `fact_calendar` | one row per listing per day |
@@ -97,7 +99,21 @@ erDiagram
 | Hosts & Supply | Who manages the listings, and how professional is the market? |
 | Availability & Reviews | When are nights taken, and how is guest activity changing? |
 
+### Market Overview
+
 ![Market Overview](docs/images/Market_Overview.png)
+
+### Pricing & Revenue
+
+![Pricing & Revenue](docs/images/Pricing_Revenue.png)
+
+### Hosts & Supply
+
+![Hosts & Supply](docs/images/Hosts_Supply.png)
+
+### Availability & Reviews
+
+![Availability & Reviews](docs/images/Availability_Reviews.png)
 
 
 ## Limitations
@@ -115,7 +131,14 @@ erDiagram
 
 ## Repository layout
 
- `Airbnb_LH.Lakehouse`, `pl_airbnb_nyc_end_to_end.DataPipeline`, `airbnb_semantic_model.SemanticModel`.
+```
+Fabric/
+├── dataflows/        Gold dimension and fact dataflows (.pqt)
+├── notebooks/        Data quality checks
+├── pipeline/         Pipeline definition (JSON)
+└── semantic_model/   Table and measure definitions (TMDL)
+docs/images/          Report, model and pipeline screenshots
+```
 
 ## Data source and credit
 
